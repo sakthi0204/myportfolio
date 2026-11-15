@@ -1,80 +1,28 @@
-# Email Configuration Guide
+# Email Notifications
 
-## Overview
-This portfolio website includes a professional contact form with email notification system. When visitors submit the contact form, you'll receive instant email notifications with all their details.
+The portfolio uses SendGrid to email you whenever someone submits the contact
+form. Notifications are sent to `sakthiprakash@zohomail.in` by default, using
+that address as the sender. The visitor's email is set as `Reply-To`, so you can
+reply directly to them.
 
-## Required Configuration
+## Required setup
 
-### SendGrid Setup
-SendGrid is a reliable email delivery service used by thousands of businesses worldwide.
+1. Create a SendGrid API key with Mail Send permission.
+2. Verify `sakthiprakash@zohomail.in` as a sender in SendGrid.
+3. Set `SENDGRID_API_KEY` in your deployment environment (or local `.env`):
 
-#### Step 1: Create SendGrid Account
-1. Visit [sendgrid.com](https://sendgrid.com)
-2. Sign up for a free account (includes 100 emails/day forever)
-3. Verify your account via email
+   ```env
+   SENDGRID_API_KEY=your_sendgrid_api_key
+   ```
 
-#### Step 2: Generate API Key
-1. Go to Settings → API Keys in your SendGrid dashboard
-2. Click "Create API Key"
-3. Choose "Full Access" or "Restricted Access" with Mail Send permissions
-4. Copy the generated API key (starts with "SG.")
+The code defaults `FROM_EMAIL` and `TO_EMAIL` to `sakthiprakash@zohomail.in`.
+You can optionally override either using environment variables:
 
-#### Step 3: Verify Sender Identity
-1. Go to Settings → Sender Authentication
-2. Verify your email address (asakthiprakash555@gmail.com)
-3. Follow the verification email instructions
-
-### Environment Variables
-Configure these three environment variables in your Replit project:
-
-```
-SENDGRID_API_KEY=SG.your_actual_api_key_here
-FROM_EMAIL=asakthiprakash555@gmail.com
-TO_EMAIL=asakthiprakash555@gmail.com
+```env
+FROM_EMAIL=sakthiprakash@zohomail.in
+TO_EMAIL=sakthiprakash@zohomail.in
 ```
 
-## Email Features
-
-### Smart Email Handling
-- **Valid Sender Email**: Uses sender's email as "from" address with your email as reply-to
-- **Invalid Sender Email**: Uses your email as "from" address with clear notification
-- **Professional Template**: Beautiful HTML formatting with your branding
-
-### Email Content Includes
-- Sender's full name and contact information
-- Subject line (if provided)
-- Complete message content
-- Submission timestamp in Indian timezone
-- Direct reply button for easy response
-- Security validation warnings when applicable
-
-### Security Features
-- Email format validation
-- Input sanitization to prevent malicious content
-- Rate limiting to prevent spam
-- CORS protection and security headers
-
-## Business Value
-
-### For Business Analysis
-- **Instant Lead Capture**: Never miss a potential client inquiry
-- **Professional Communication**: Automated, branded email responses
-- **Data Integrity**: All contact information preserved and validated
-- **Audit Trail**: Complete record of all contact form submissions
-
-### For Subject Matter Expertise
-- **Technical Documentation**: Comprehensive setup guides and troubleshooting
-- **Integration Architecture**: Seamless connection between frontend form and email delivery
-- **Error Handling**: Graceful fallbacks and clear error messaging
-- **Performance Monitoring**: Console logging for debugging and optimization
-
-## Troubleshooting
-
-### Common Issues
-1. **Emails not received**: Check SendGrid API key and verify sender identity
-2. **Invalid sender warnings**: Normal behavior for malformed email addresses
-3. **Rate limiting**: Prevents spam, allows 10 submissions per 15 minutes per IP
-
-### Support
-- SendGrid Documentation: [docs.sendgrid.com](https://docs.sendgrid.com)
-- Portfolio Technical Support: Contact through the configured email system
+Do not commit the SendGrid API key. Contact form messages continue to be saved
+even when email delivery is not configured; configure the key and verified
+sender to enable notifications.

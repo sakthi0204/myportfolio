@@ -33,7 +33,7 @@ A comprehensive portfolio website showcasing expertise in business analysis, req
 - **Frontend**: React, TypeScript, Tailwind CSS, Framer Motion
 - **Backend**: Node.js, Express
 - **Database**: In-memory storage with Google Sheets integration
-- **Deployment**: Ready for Replit deployment
+- **Deployment**: Replit and Render
 
 ## Local Development Setup
 
@@ -116,6 +116,8 @@ The contact form can automatically save submissions to Google Sheets. This is op
 
 For setup instructions, see `GOOGLE_SHEETS_SETUP.md`.
 
+Zoho Sheet storage is also supported. To configure the workbook linked in your Zoho account, see `ZOHO_SHEET_SETUP.md`.
+
 ## Customization
 
 ### Personal Information
@@ -145,6 +147,18 @@ The project is configured for easy deployment on Replit:
 1. Import the project to Replit
 2. The application will automatically start
 3. For Google Sheets integration, add the required secrets in Replit's Secrets tab
+
+### Free Render Deployment
+The root `render.yaml` configures a free Render web service with an `onrender.com` subdomain:
+
+1. Push the project to GitHub.
+2. In Render, choose **New → Blueprint**, connect the repository, and deploy the `render.yaml` Blueprint.
+3. Enter the Zoho OAuth secrets and exact worksheet tab name when prompted. See `ZOHO_SHEET_SETUP.md`.
+4. Optionally enter `SENDGRID_API_KEY` to enable email notifications.
+
+Render's free service sleeps after inactivity and can take about a minute to wake.
+Its local filesystem and in-memory contacts are not persistent; configure Zoho Sheet
+to keep contact submissions in durable storage.
 
 ### Other Platforms
 The project can be deployed to any Node.js hosting platform:
