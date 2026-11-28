@@ -7,11 +7,15 @@ import Portfolio from "@/pages/portfolio";
 import NotFound from "@/pages/not-found";
 
 function App() {
+  const routerBase = window.location.pathname.startsWith("/myportfolio")
+    ? "/myportfolio"
+    : "";
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
-        <Router base="/myportfolio">
+        <Router base={routerBase}>
           <Switch>
             <Route path="/" component={Portfolio} />
             <Route component={NotFound} />
